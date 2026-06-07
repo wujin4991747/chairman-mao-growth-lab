@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chairman Mao Growth Lab</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="top-bar">
+        <div>
+          <p class="eyebrow">三个月循序渐进</p>
+          <h1>Chairman Mao Growth Lab</h1>
+        </div>
+        <button class="icon-button" id="continueStudy" type="button" aria-label="继续学习">
+          <span data-lucide="calendar-days"></span>
+        </button>
+      </section>
+
+      <section class="overview">
+        <div class="metric">
+          <span class="metric-label">当前天数</span>
+          <strong id="dayNumber">1</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">完成进度</span>
+          <strong id="progressText">0%</strong>
+        </div>
+        <div class="metric wide">
+          <span class="metric-label">当前周期</span>
+          <strong id="phaseName">第 1 月</strong>
+        </div>
+      </section>
+
+      <section class="day-control">
+        <label for="daySlider">选择学习日，每 30 天为一个周期</label>
+        <input id="daySlider" type="range" min="1" max="90" value="1" />
+        <div class="day-jump" id="dayJump"></div>
+      </section>
+
+      <nav class="tab-bar" aria-label="学习模块">
+        <button class="tab-button active" type="button" data-tab="reading">
+          <span data-lucide="book-open"></span>
+          阅读
+        </button>
+        <button class="tab-button" type="button" data-tab="thinking">
+          <span data-lucide="brain"></span>
+          深思
+        </button>
+        <button class="tab-button" type="button" data-tab="quiz">
+          <span data-lucide="clipboard-check"></span>
+          检测
+        </button>
+        <button class="tab-button" type="button" data-tab="practice">
+          <span data-lucide="target"></span>
+          落地
+        </button>
+      </nav>
+
+      <section class="panel active" id="reading">
+        <div class="section-heading">
+          <p class="eyebrow">每日 10 分钟</p>
+          <h2 id="readingTitle"></h2>
+        </div>
+        <div class="reading-visual" aria-hidden="true">
+          <div class="visual-page"></div>
+          <div class="visual-lines">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        <dl class="info-list">
+          <div>
+            <dt>建议篇目</dt>
+            <dd id="readingSource"></dd>
+          </div>
+          <div>
+            <dt>本月目标</dt>
+            <dd id="cycleGoal"></dd>
+          </div>
+          <div>
+            <dt>今日方法</dt>
+            <dd id="readingMethod"></dd>
+          </div>
+          <div>
+            <dt>企业映射</dt>
+            <dd id="businessMapping"></dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="panel" id="thinking">
+        <div class="section-heading">
+          <p class="eyebrow">每日 10 分钟</p>
+          <h2>深度思考</h2>
+        </div>
+        <div id="thinkingPrompts" class="prompt-list"></div>
+        <label class="note-field">
+          <span>今日思考记录</span>
+          <textarea id="thinkingNote" rows="8" placeholder="写下今天看到的主要矛盾、客户事实或战略判断。"></textarea>
+        </label>
+      </section>
+
+      <section class="panel" id="quiz">
+        <div class="section-heading">
+          <p class="eyebrow">每日 5 分钟</p>
+          <h2>问答检测</h2>
+        </div>
+        <div class="quiz-card">
+          <p id="quizQuestion"></p>
+          <div id="quizOptions" class="quiz-options"></div>
+          <p id="quizFeedback" class="feedback" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="panel" id="practice">
+        <div class="section-heading">
+          <p class="eyebrow">每日 5 分钟</p>
+          <h2>实践落地</h2>
+        </div>
+        <div class="action-card">
+          <span data-lucide="zap"></span>
+          <p id="dailyAction"></p>
+        </div>
+        <div class="review-card" id="reviewCard"></div>
+        <label class="note-field">
+          <span>今天完成的动作</span>
+          <textarea id="actionNote" rows="6" placeholder="例如：访谈 1 个流失客户，复盘 1 个失败订单，调整 1 条销售话术。"></textarea>
+        </label>
+        <div class="utility-row">
+          <label class="complete-row">
+            <input id="completeCheck" type="checkbox" />
+            <span>标记今天已完成</span>
+          </label>
+          <button class="secondary-button" id="exportNotes" type="button">
+            <span data-lucide="download"></span>
+            导出笔记
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
